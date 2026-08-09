@@ -5,7 +5,8 @@ not fake data) and proved that a standard single-IP brute force detection
 rule completely misses it. Built the correct campaign-level detection
 logic, a working alert, and a Classic Splunk dashboard.
 
-**Full report:** [report/report.md](report/report.md)
+**Full technical report:** [report/report.md](report/report.md)
+**Formal incident report:** [report/incident-report.md](report/incident-report.md)
 
 ## Quick Summary
 - Real attack: 10 usernames sprayed with one shared password across 15 simulated IPs
@@ -14,6 +15,9 @@ logic, a working alert, and a Classic Splunk dashboard.
 - 1 successful login recovered — the spray technique worked despite every individual IP looking harmless
 - Mapped to MITRE ATT&CK T1110.003 — Password Spraying
 - Built a working Splunk alert + Classic dashboard (3 panels)
+
+## Incident Response Summary
+Formal incident documentation (severity, timeline, IOCs, root cause, response actions, and recommendations) is in [report/incident-report.md](report/incident-report.md) — written in standard SOC incident report format, separate from the technical analysis in report.md. Key result: the account `mudasir` was compromised via the spray, and the existing single-IP detection rule failed to catch the campaign until a new distinct-count-based rule was built.
 
 ## How the Attack Data Was Generated
 Two Python scripts in this repo generate the real log data analyzed in this project.
@@ -59,4 +63,17 @@ Splunk Enterprise (local), Python 3 (Flask, Requests)
 SPL querying with distinct-count aggregation (`dc()`), real distributed
 attack simulation, campaign-level correlation logic (vs. single-source
 detection), alert creation, Classic dashboard building, MITRE ATT&CK
-mapping
+mapping, formal incident report writing
+
+## Repository Structure
+```
+soc-password-spray-detection-splunk/
+├── README.md
+├── requirements.txt
+├── vulnerable_spray_target.py
+├── spray_attacker.py
+└── report/
+    ├── report.md
+    ├── incident-report.md
+    └── spl1.png ... spl19.png
+```
